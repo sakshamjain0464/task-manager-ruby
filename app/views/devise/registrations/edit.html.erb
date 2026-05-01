@@ -1,0 +1,63 @@
+<section class="settings-shell">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">Account settings</p>
+      <h1>Update your profile and security details.</h1>
+    </div>
+    <p class="section-copy">
+      Keep your email current, rotate your password when needed, and manage account access without leaving the workspace.
+    </p>
+  </div>
+
+  <div class="settings-grid">
+    <div class="panel-card">
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "task-form" }) do |f| %>
+        <div class="field-group">
+          <%= f.label :email, class: "label" %>
+          <%= f.email_field :email, class: "input", autofocus: true, autocomplete: "email" %>
+        </div>
+
+        <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+          <div class="flash flash--info">
+            <span class="flash__label">Pending confirmation</span>
+            <p>Currently waiting confirmation for <%= resource.unconfirmed_email %>.</p>
+          </div>
+        <% end %>
+
+        <div class="field-group">
+          <%= f.label :password, class: "label" %>
+          <%= f.password_field :password, class: "input", autocomplete: "new-password", placeholder: "Leave blank to keep the current password" %>
+          <% if @minimum_password_length %>
+            <p class="helper-copy"><%= @minimum_password_length %> characters minimum.</p>
+          <% end %>
+        </div>
+
+        <div class="field-group">
+          <%= f.label :password_confirmation, class: "label" %>
+          <%= f.password_field :password_confirmation, class: "input", autocomplete: "new-password" %>
+        </div>
+
+        <div class="field-group">
+          <%= f.label :current_password, class: "label" %>
+          <%= f.password_field :current_password, class: "input", autocomplete: "current-password", placeholder: "Required to save changes" %>
+        </div>
+
+        <div class="form-actions">
+          <%= link_to "Back to dashboard", tasks_path, class: "btn btn-secondary" %>
+          <%= f.submit "Save account changes", class: "btn btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+
+    <div class="panel-card panel-card--danger">
+      <p class="eyebrow eyebrow--compact">Danger zone</p>
+      <h2>Delete this account</h2>
+      <p>
+        Removing the account also deletes every task attached to it. This action cannot be undone.
+      </p>
+      <%= button_to "Cancel my account", registration_path(resource_name), data: { turbo_confirm: "Are you sure?" }, method: :delete, class: "btn btn-danger", form: { class: "button-form" } %>
+    </div>
+  </div>
+</section>

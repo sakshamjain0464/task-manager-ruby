@@ -1,0 +1,19 @@
+<section class="editor-shell">
+  <div class="editor-copy">
+    <p class="eyebrow">Create task</p>
+    <h1>Add work with enough context to keep momentum high.</h1>
+    <p class="lede">
+      A strong task title, a short brief, and a realistic deadline turn this board into a useful operating rhythm.
+    </p>
+
+    <div class="panel-card">
+      <p class="eyebrow eyebrow--compact">What to include</p>
+      <h2>Write for your future self.</h2>
+      <p>Capture the outcome, the current state, and when it should be done so the dashboard stays clear at a glance.</p>
+    </div>
+  </div>
+
+  <div class="editor-card">
+    <%= render "form", task: @task, submit_label: "Create task" %>
+  </div>
+</section>

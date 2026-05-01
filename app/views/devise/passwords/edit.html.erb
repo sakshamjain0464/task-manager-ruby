@@ -1,0 +1,28 @@
+<p class="eyebrow">Set a new password</p>
+<h1 class="auth-card__title">Create a fresh password.</h1>
+<p class="auth-card__copy">
+  Choose something secure and memorable so you can get back to your workspace without friction.
+</p>
+
+<%= render "devise/shared/error_messages", resource: resource %>
+
+<%= form_for(resource, as: resource_name, url: password_path(resource_name), html: { method: :put, class: "auth-form" }) do |f| %>
+  <%= f.hidden_field :reset_password_token %>
+
+  <div class="field-group">
+    <%= f.label :password, "New password", class: "label" %>
+    <%= f.password_field :password, class: "input", autofocus: true, autocomplete: "new-password", placeholder: "Enter a new password" %>
+    <% if @minimum_password_length %>
+      <p class="helper-copy"><%= @minimum_password_length %> characters minimum.</p>
+    <% end %>
+  </div>
+
+  <div class="field-group">
+    <%= f.label :password_confirmation, "Confirm new password", class: "label" %>
+    <%= f.password_field :password_confirmation, class: "input", autocomplete: "new-password", placeholder: "Repeat the new password" %>
+  </div>
+
+  <%= f.submit "Change password", class: "btn btn-primary auth-submit" %>
+<% end %>
+
+<%= render "devise/shared/links" %>

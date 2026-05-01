@@ -1,0 +1,31 @@
+<p class="eyebrow">Create account</p>
+<h1 class="auth-card__title">Open your task workspace.</h1>
+<p class="auth-card__copy">
+  Set up your account once, then manage tasks, deadlines, and account security from one polished flow.
+</p>
+
+<%= render "devise/shared/error_messages", resource: resource %>
+
+<%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { class: "auth-form" }) do |f| %>
+  <div class="field-group">
+    <%= f.label :email, class: "label" %>
+    <%= f.email_field :email, class: "input", autofocus: true, autocomplete: "email", placeholder: "you@company.com" %>
+  </div>
+
+  <div class="field-group">
+    <%= f.label :password, class: "label" %>
+    <%= f.password_field :password, class: "input", autocomplete: "new-password", placeholder: "Create a strong password" %>
+    <% if @minimum_password_length %>
+      <p class="helper-copy"><%= @minimum_password_length %> characters minimum.</p>
+    <% end %>
+  </div>
+
+  <div class="field-group">
+    <%= f.label :password_confirmation, class: "label" %>
+    <%= f.password_field :password_confirmation, class: "input", autocomplete: "new-password", placeholder: "Repeat your password" %>
+  </div>
+
+  <%= f.submit "Create account", class: "btn btn-primary auth-submit" %>
+<% end %>
+
+<%= render "devise/shared/links" %>

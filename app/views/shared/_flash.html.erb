@@ -1,0 +1,8 @@
+<% flash.each do |type, message| %>
+  <% next if message.blank? %>
+
+  <div class="<%= flash_class(type) %>" data-turbo-temporary>
+    <span class="flash__label"><%= type.to_s.humanize %></span>
+    <p><%= message %></p>
+  </div>
+<% end %>

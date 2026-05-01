@@ -1,0 +1,25 @@
+<section class="editor-shell">
+  <div class="editor-copy">
+    <p class="eyebrow">Refine task</p>
+    <h1>Update the brief and keep priorities current.</h1>
+    <p class="lede">
+      Adjust the timing, rewrite the summary, or change the status so the board always reflects reality.
+    </p>
+
+    <div class="panel-card panel-card--soft">
+      <p class="eyebrow eyebrow--compact">Current status</p>
+      <h2><%= task_status_label(@task.status) %></h2>
+      <p><%= task_due_date_text(@task) %></p>
+    </div>
+  </div>
+
+  <div class="editor-card">
+    <%= render "form", task: @task, submit_label: "Save changes" %>
+
+    <div class="editor-danger">
+      <p class="eyebrow eyebrow--compact">Remove task</p>
+      <p>If this work is no longer relevant, remove it from the dashboard.</p>
+      <%= button_to "Delete this task", task_path(@task), method: :delete, class: "btn btn-danger", form: { class: "button-form" } %>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+<p class="eyebrow">Confirmation</p>
+<h1 class="auth-card__title">Resend confirmation instructions.</h1>
+<p class="auth-card__copy">
+  Need another confirmation email? Enter your address and we will send a fresh link.
+</p>
+
+<%= render "devise/shared/error_messages", resource: resource %>
+
+<%= form_for(resource, as: resource_name, url: confirmation_path(resource_name), html: { method: :post, class: "auth-form" }) do |f| %>
+  <div class="field-group">
+    <%= f.label :email, class: "label" %>
+    <%= f.email_field :email, class: "input", autofocus: true, autocomplete: "email", value: (resource.pending_reconfirmation? ? resource.unconfirmed_email : resource.email), placeholder: "you@company.com" %>
+  </div>
+
+  <%= f.submit "Resend confirmation", class: "btn btn-primary auth-submit" %>
+<% end %>
+
+<%= render "devise/shared/links" %>

@@ -1,0 +1,133 @@
+<section class="hero-panel">
+  <div class="hero-panel__content">
+    <p class="eyebrow">Daily command center</p>
+    <h1>Build momentum without the clutter.</h1>
+    <p class="lede">
+      Keep every deadline visible, move work forward with intention, and turn your task list into a calm operating system.
+    </p>
+
+    <div class="hero-panel__actions">
+      <%= link_to "Create a new task", new_task_path, class: "btn btn-primary" %>
+      <%= link_to "Review account settings", edit_user_registration_path, class: "btn btn-secondary" %>
+    </div>
+  </div>
+
+  <aside class="spotlight-card">
+    <% if @featured_task %>
+      <p class="eyebrow eyebrow--compact">Focus task</p>
+      <h2><%= @featured_task.title %></h2>
+      <p>
+        <%= @featured_task.description.presence || "Add a concise brief to this task so the next move stays obvious." %>
+      </p>
+
+      <div class="spotlight-card__meta">
+        <span class="<%= task_status_class(@featured_task.status) %>"><%= task_status_label(@featured_task.status) %></span>
+        <span><%= task_due_date_text(@featured_task) %></span>
+      </div>
+
+      <%= link_to "Open task", task_path(@featured_task), class: "text-link" %>
+    <% else %>
+      <p class="eyebrow eyebrow--compact">Ready to launch</p>
+      <h2>Your workspace is clear.</h2>
+      <p>Create your first task to start building a sharper, more reliable weekly flow.</p>
+      <%= link_to "Add the first task", new_task_path, class: "btn btn-primary" %>
+    <% end %>
+  </aside>
+</section>
+
+<section class="metric-grid">
+  <article class="metric-card">
+    <p class="metric-card__label">Total tasks</p>
+    <p class="metric-card__value"><%= @tasks.size %></p>
+    <p class="metric-card__hint">Everything currently on your board.</p>
+  </article>
+
+  <article class="metric-card">
+    <p class="metric-card__label">In progress</p>
+    <p class="metric-card__value"><%= @task_counts["in_progress"] %></p>
+    <p class="metric-card__hint">Active work that deserves attention now.</p>
+  </article>
+
+  <article class="metric-card">
+    <p class="metric-card__label">Completion rate</p>
+    <p class="metric-card__value"><%= @completion_rate %>%</p>
+    <p class="metric-card__hint">Share of tasks already wrapped up.</p>
+  </article>
+
+  <article class="metric-card">
+    <p class="metric-card__label">Needs attention</p>
+    <p class="metric-card__value"><%= @overdue_count + @due_soon_count %></p>
+    <p class="metric-card__hint">Overdue or approaching deadline within three days.</p>
+  </article>
+</section>
+
+<% if @tasks.empty? %>
+  <section class="empty-state">
+    <p class="eyebrow">Start strong</p>
+    <h2>Create your first task board entry.</h2>
+    <p>
+      Capture a title, a short description, and a deadline. Once the first task is in place,
+      this dashboard turns into a focused weekly overview.
+    </p>
+    <%= link_to "Create the first task", new_task_path, class: "btn btn-primary" %>
+  </section>
+<% else %>
+  <section class="board-panel">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Task board</p>
+        <h2>See work by status and move faster.</h2>
+      </div>
+      <p class="section-copy">
+        Review pending tasks, focus active work, and keep finished items visible without losing context.
+      </p>
+    </div>
+
+    <div class="task-board">
+      <% Task::STATUSES.each do |status| %>
+        <% tasks = @task_groups.fetch(status, []) %>
+
+        <section class="task-column">
+          <div class="task-column__header">
+            <div>
+              <p class="eyebrow eyebrow--compact"><%= task_status_label(status) %></p>
+              <h3><%= pluralize(tasks.size, "task") %></h3>
+            </div>
+            <span class="<%= task_status_class(status) %>"><%= task_status_label(status) %></span>
+          </div>
+
+          <% if tasks.any? %>
+            <% tasks.each do |task| %>
+              <article class="task-card">
+                <div class="task-card__header">
+                  <span class="<%= task_status_class(task.status) %>"><%= task_status_label(task.status) %></span>
+                  <% if task_due_badge(task) %>
+                    <span class="<%= task_due_badge_class(task) %>"><%= task_due_badge(task) %></span>
+                  <% end %>
+                </div>
+
+                <h4><%= link_to task.title, task_path(task), class: "task-card__title" %></h4>
+                <p><%= task.description.presence || "No description yet. Add a short brief to make execution easier." %></p>
+
+                <div class="task-card__meta">
+                  <span><%= task_due_date_text(task) %></span>
+                  <span>Updated <%= time_ago_in_words(task.updated_at) %> ago</span>
+                </div>
+
+                <div class="task-card__actions">
+                  <%= link_to "Open", task_path(task), class: "text-link" %>
+                  <%= link_to "Edit", edit_task_path(task), class: "text-link" %>
+                  <%= button_to "Delete", task_path(task), method: :delete, class: "text-link text-link--danger", form: { class: "inline-form" } %>
+                </div>
+              </article>
+            <% end %>
+          <% else %>
+            <div class="task-placeholder">
+              <p>No tasks in this column yet.</p>
+            </div>
+          <% end %>
+        </section>
+      <% end %>
+    </div>
+  </section>
+<% end %>
